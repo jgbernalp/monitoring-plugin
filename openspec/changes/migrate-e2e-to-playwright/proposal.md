@@ -39,7 +39,7 @@ To let automated CVE PRs merge on their own and let agents change code without r
   - npm scripts `test:e2e*`.
   - A CI image, `web/e2e/Dockerfile`.
 - **Cypress untouched:** `web/cypress/` keeps running as the reference until each area is migrated. There's no 1:1 port.
-- **Depends on `add-dev-tooling`**, which provides `make tools` and the shell and Markdown linters used for the new files.
+- **Depends on `add-dev-tooling`** (a separate PR), which provides `make build-tools` and the repo-wide shell and Markdown linters. The new scripts and docs aren't in either lint baseline, so they're checked by default.
 
 ## Capabilities
 

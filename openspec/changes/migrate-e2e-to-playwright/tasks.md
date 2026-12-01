@@ -1,6 +1,6 @@
 # Tasks
 
-Prerequisite: `add-dev-tooling` is merged (`make lint-shell`, `make lint-markdown`).
+Prerequisite: `add-dev-tooling` is merged to `main` in its own PR (`make build-tools`, `make lint-shell`, `make lint-markdown`), and this branch is rebased onto it.
 
 Every task implicitly requires `make lint-shell`, `make lint-markdown`, and `make lint-frontend` to pass for the files it touches. Task 6.6 runs the full pre-PR list. The D14 examples are verified once, in 6.5.
 

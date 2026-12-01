@@ -11,7 +11,11 @@ Every non-npm binary the repository installs for its lint and tooling workflows 
 
 #### Scenario: CI image uses the same versions
 - **WHEN** the CI lint image is built
-- **THEN** it installs the shell tools through the shared declarations, and no tool version appears in the Dockerfile
+- **THEN** it installs the tools through the shared declarations, and no tool version appears in the Dockerfile
+
+#### Scenario: Go linter uses the shared mechanism
+- **WHEN** `lint-backend` runs on a fresh checkout
+- **THEN** `golangci-lint` is installed at the version declared with the other tools, without fetching an install script
 
 ### Requirement: Project-local installation with one command
 One command SHALL install every declared tool into a git-ignored directory inside the repository, and another command SHALL remove them. Installing SHALL NOT modify anything outside the repository.

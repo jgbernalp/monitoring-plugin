@@ -4,7 +4,7 @@
 
 See proposal.md for the motivation and the team doc *Monitoring plugin: Testing enhancements* (OU-1645). These facts shape the design:
 
-- **Tooling dependency.** `add-dev-tooling` lands first and provides `Makefile.tools`, `make lint-shell` (shellcheck + shfmt), and `make lint-markdown`. This change only adds files under the paths those linters cover.
+- **Tooling dependency.** `add-dev-tooling` lands first, in its own PR. It provides `Makefile.tools` (`make build-tools`), plus repo-wide `make lint-shell` (shellcheck + shfmt) and `make lint-markdown`, each with a baseline of existing files. The new files in this change aren't in either baseline, so they're checked by default, and this change doesn't add to either baseline.
 - **Playwright already present.** `web/package.json` has `playwright@1.59.1`, used by Vitest browser mode with `testIdAttribute: 'data-test'`. Test IDs live in `web/src/shared/constants/data-test.ts`.
 - **Cypress today.** Cluster setup is mixed into `before()` hooks, configuration comes from ~30 `CYPRESS_*` variables, and users come from `CYPRESS_LOGIN_USERS`.
 - **Local development.** The plugin backend runs on `:9443` (`make start-backend`). The console bridge runs on `:9000` (`make start-console`) with `BRIDGE_USER_AUTH=disabled` and user settings in localStorage.
@@ -408,7 +408,7 @@ The README holds the unit/component/E2E decision table and a coverage map that s
 
 ## Migration Plan
 
-1. Land `add-dev-tooling`.
+1. Land `add-dev-tooling` (separate PR) and rebase this branch onto it.
 2. Land this change. Cypress jobs are unchanged.
 3. Validate the same commands on a fresh personal classic cluster, a HyperShift cluster with a provided pool, and DevSpace. Reach the runtime budget and 10 consecutive green runs.
 4. Follow-up: an optional Prow job, made required once stable.
